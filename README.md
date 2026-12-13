@@ -7,6 +7,7 @@ Portable [Agent Skills](https://agentskills.io/specification) for evidence-drive
 | Skill | What It Does | Bundled Tooling |
 | :--- | :--- | :--- |
 | [`model-selection`](skills/model-selection/SKILL.md) | Discovers your active provider catalog and effective pricing (single-vendor, OpenRouter, or custom enterprise gateway), then selects the optimal LLM, hosting path, and test-time reasoning effort using live benchmarks, telemetry, and statistical eval rules. | [`fetch_live_models.py`](skills/model-selection/scripts/fetch_live_models.py) (`--discover-env`, `--provider`, `--price-override`, `--catalog-overrides`, `--gateway-url`, `--endpoints`), [`eval_economics.py`](skills/model-selection/scripts/eval_economics.py) (`task-cost`, `tco-breakeven`, `paired-diff`, `sample-size`, `judge-kappa`), 4 references, and [`catalog-overrides.example.json`](skills/model-selection/assets/catalog-overrides.example.json). |
+| [`skill-impact-eval`](skills/skill-impact-eval/SKILL.md) | Evaluates the causal impact of Agent Skills on task completion, quality, latency, and Cost per Successful Task using pre-turn isolated counterfactual forks and double-blind AB/BA clustered statistics. | [`analyze_skill_eval.py`](skills/skill-impact-eval/scripts/analyze_skill_eval.py) (`report`, `resolve-blind`, `verify-methodology`), 2 references, plus the cross-harness runtime plugin in [`plugins/skill-impact-eval/`](plugins/skill-impact-eval/README.md) for OpenCode (V2/V1), Claude Code, and Hermes. |
 
 ## Custom Providers & Enterprise Rate Cards
 
@@ -80,10 +81,13 @@ git clone https://github.com/Joao-Pedro-MB/skills.git
 ```text
 .
 ├── skills/                  # Self-contained Agent Skills (skills/<name>/SKILL.md)
-│   └── model-selection/
-│       ├── SKILL.md         # Concise core workflow, gotchas, and output template
-│       ├── references/      # On-demand deep references (one level deep)
-│       └── scripts/         # Non-interactive Python 3.10+ stdlib calculators & live lookups
+│   ├── model-selection/
+│   │   ├── SKILL.md         # Concise core workflow, gotchas, and output template
+│   │   ├── references/      # On-demand deep references (one level deep)
+│   │   └── scripts/         # Non-interactive Python 3.10+ stdlib calculators & live lookups
+│   └── skill-impact-eval/   # Portable skill for counterfactual skill impact evaluation
+├── plugins/
+│   └── skill-impact-eval/   # Cross-harness plugin for OpenCode (V2/V1), Claude Code, and Hermes
 ├── template/SKILL.md        # Copy-ready starter template for new skills
 ├── scripts/
 │   ├── validate_skills.py   # Spec, link, script, and plugin manifest validator

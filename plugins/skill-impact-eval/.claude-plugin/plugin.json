@@ -1,0 +1,19 @@
+{
+  "name": "skill-impact-eval",
+  "version": "1.2.0",
+  "description": "Counterfactual paired evaluation plugin for Agent Skills across Claude Code, OpenCode, and Hermes: pre-turn workspace isolation, triple-locked skill ablation, deterministic verification, and blinded AB/BA statistical analysis.",
+  "author": {
+    "name": "Joao Pedro",
+    "url": "https://github.com/Joao-Pedro-MB"
+  },
+  "repository": "https://github.com/Joao-Pedro-MB/skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "skill-evaluation",
+    "counterfactual",
+    "ab-testing",
+    "opencode",
+    "hermes"
+  ]
+}

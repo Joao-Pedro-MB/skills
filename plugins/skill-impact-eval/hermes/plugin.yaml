@@ -1,0 +1,13 @@
+name: skill-impact-eval
+version: "1.2.0"
+description: Counterfactual paired evaluation of Agent Skills with pre-turn sandbox isolation and blinded AB/BA grading
+author: Joao Pedro
+license: MIT
+provides_hooks:
+  - pre_llm_call
+  - pre_tool_call
+  - post_tool_call
+  - on_skill_lifecycle
+  - post_llm_call
+  - on_session_end
+provides_tools: []

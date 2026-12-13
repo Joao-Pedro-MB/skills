@@ -6,11 +6,25 @@
   "plugins": [
     {
       "name": "jp-skills",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Portable Agent Skills for evidence-driven AI engineering: live LLM benchmark triangulation, reasoning effort calibration, statistical evals, and TCO analysis.",
       "source": {
         "source": "local",
         "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "skill-impact-eval",
+      "version": "1.2.0",
+      "description": "Counterfactual paired evaluation plugin for Agent Skills across Claude Code, OpenCode, and Hermes with isolated pre-turn sandboxes and blinded AB/BA grading.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/skill-impact-eval"
       },
       "policy": {
         "installation": "AVAILABLE",
