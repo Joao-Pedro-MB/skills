@@ -1,0 +1,22 @@
+{
+  "name": "jp-skills",
+  "interface": {
+    "displayName": "Joao Pedro's Agent Skills"
+  },
+  "plugins": [
+    {
+      "name": "jp-skills",
+      "version": "1.0.0",
+      "description": "Portable Agent Skills for evidence-driven AI engineering: live LLM benchmark triangulation, reasoning effort calibration, statistical evals, and TCO analysis.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

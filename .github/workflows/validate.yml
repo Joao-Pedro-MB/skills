@@ -1,0 +1,32 @@
+name: Validate Skills
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  validate:
+    name: Agent Skills spec and script checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skills and plugin manifests
+        run: python3 scripts/validate_skills.py
+
+      - name: Smoke-test bundled script CLI help
+        run: |
+          for script in skills/*/scripts/*.py; do
+            echo "Checking --help for $script"
+            python3 "$script" --help > /dev/null
+          done
