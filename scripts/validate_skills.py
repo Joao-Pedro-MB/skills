@@ -170,6 +170,14 @@ def validate_skill(skill_dir: Path, errors: list[str]) -> dict[str, Any]:
             if not os.access(py_file, os.X_OK):
                 errors.append(f"{py_file}: bundled script should be executable (chmod +x)")
 
+    assets_dir = skill_dir / "assets"
+    if assets_dir.is_dir():
+        for json_file in sorted(assets_dir.glob("*.json")):
+            try:
+                json.loads(json_file.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                errors.append(f"{json_file}: invalid JSON asset: {exc}")
+
     return {
         "skill": skill_dir.name,
         "version": meta.get("version") if isinstance(meta, dict) else None,

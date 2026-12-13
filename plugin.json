@@ -1,6 +1,6 @@
 {
   "name": "jp-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Portable Agent Skills for evidence-driven AI engineering: live LLM benchmark triangulation, reasoning effort calibration, statistical evals, and TCO analysis.",
   "author": {
     "name": "Joao Pedro",

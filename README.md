@@ -6,7 +6,25 @@ Portable [Agent Skills](https://agentskills.io/specification) for evidence-drive
 
 | Skill | What It Does | Bundled Tooling |
 | :--- | :--- | :--- |
-| [`model-selection`](skills/model-selection/SKILL.md) | Selects the optimal LLM, hosting path (closed API, serverless open-weight, or self-hosted GPUs), and test-time reasoning effort using live benchmarks, telemetry, pricing cliffs, and statistical evaluation rules. | [`fetch_live_models.py`](skills/model-selection/scripts/fetch_live_models.py) (live OpenRouter catalog, Artificial Analysis indexes, effort controls, provider price/quantization spreads), [`eval_economics.py`](skills/model-selection/scripts/eval_economics.py) (`task-cost`, `tco-breakeven`, `paired-diff`, `sample-size`, `judge-kappa`), and 4 domain references. |
+| [`model-selection`](skills/model-selection/SKILL.md) | Discovers your active provider catalog and effective pricing (single-vendor, OpenRouter, or custom enterprise gateway), then selects the optimal LLM, hosting path, and test-time reasoning effort using live benchmarks, telemetry, and statistical eval rules. | [`fetch_live_models.py`](skills/model-selection/scripts/fetch_live_models.py) (`--discover-env`, `--provider`, `--price-override`, `--catalog-overrides`, `--gateway-url`, `--endpoints`), [`eval_economics.py`](skills/model-selection/scripts/eval_economics.py) (`task-cost`, `tco-breakeven`, `paired-diff`, `sample-size`, `judge-kappa`), 4 references, and [`catalog-overrides.example.json`](skills/model-selection/assets/catalog-overrides.example.json). |
+
+## Custom Providers & Enterprise Rate Cards
+
+`model-selection` separates **public model capability benchmarks** from **your organization's allowed models and negotiated token prices**, so the same skill adapts automatically across single-vendor contracts, public aggregators, and internal gateways:
+
+```bash
+# Single vendor with negotiated prices (prompt/completion USD per 1M tokens)
+python3 skills/model-selection/scripts/fetch_live_models.py \
+  --provider anthropic --price-override "sonnet=2/10" --price-override "opus=3/15" --only-overridden
+
+# Corporate rate-card JSON (or set MODEL_SELECTION_CATALOG=.model-selection.json)
+python3 skills/model-selection/scripts/fetch_live_models.py \
+  --catalog-overrides skills/model-selection/assets/catalog-overrides.example.json
+
+# Live internal OpenAI-compatible or LiteLLM gateway (pass env var NAME, never raw secrets)
+python3 skills/model-selection/scripts/fetch_live_models.py \
+  --gateway-url https://llm.corp.internal/v1 --gateway-api-key-env CORP_LLM_KEY
+```
 
 ## Installation
 

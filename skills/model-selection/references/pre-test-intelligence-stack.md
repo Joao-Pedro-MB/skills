@@ -25,12 +25,20 @@ Cross-check candidates across at least three layers (always including Layer 1, L
 
 ## Four-Step Pre-Test Shortlisting Procedure
 
-1. **Pull live catalog and hard-filter candidates:**
+1. **Pull live catalog scoped to the user's provider and effective pricing:**
    ```bash
+   # Public multi-provider aggregator (OpenRouter retail)
    python3 scripts/fetch_live_models.py --require-tools --require-reasoning --min-context 128000 --sort-by intelligence_index --limit 15
+
+   # Single vendor with negotiated contract prices
+   python3 scripts/fetch_live_models.py --provider anthropic --price-override "sonnet=2/10" --price-override "opus=3/15" --only-overridden
+
+   # Corporate rate-card JSON or live internal gateway
+   python3 scripts/fetch_live_models.py --catalog-overrides .model-selection.json
+   python3 scripts/fetch_live_models.py --gateway-url https://llm.corp.internal/v1 --gateway-api-key-env CORP_LLM_KEY
    ```
    Use `--open-weight` or `--closed-only`, `--input-modality`, `--max-age-days 90`, or domain sort keys (`engineering_index`, `finance_and_accounting_index`, `legal_index`, `healthcare_and_medical_index`, `cyber_index`, `multilingual_index`).
-2. **Locate the cost-effort knee (Layer 1):** Check Artificial Analysis for Intelligence or domain Index vs. Cost per Task across explicit effort levels (`low`, `medium`, `high`, `xhigh`) to find where marginal capability flattens relative to spend. Check METR Time Horizons if the task is a long-horizon coding or multi-hour agent workflow, or Stanford HELM for regulated verticals (medical, finance, safety).
+2. **Locate the cost-effort knee using effective prices (Layer 1):** Check Artificial Analysis for Intelligence or domain Index across explicit effort levels (`low`, `medium`, `high`, `xhigh`). When custom contract prices apply, keep the public capability scores and effort behavior from Layer 1, but recompute the cost-effort knee against the user's *effective contract rates* rather than public retail prices: identical public benchmarks shift the Pareto winner across different provider deals. Check METR Time Horizons for multi-hour agent workflows, or Stanford HELM for regulated verticals (medical, finance, safety).
 3. **Verify contamination-resistant confidence intervals (Layer 2):** Cross-check your top 3 to 5 candidates on Scale SEAL, LiveBench, Terminal-Bench, or Aider Polyglot. Confirm that 95% confidence intervals actually separate the leader from cheaper runners-up before paying a frontier premium.
 4. **Audit telemetry, provider spread, and system-card traps (Layers 3 & 5):** Check OpenRouter category rankings; for open-weight candidates run:
    ```bash
